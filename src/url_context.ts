@@ -8,8 +8,8 @@ import { getModel, missingConfigResult, errorResult } from "./utils.ts";
 
 export const UrlContextSchema = Type.Object({
     query: Type.String({ description: "Question or task to perform on the URLs" }),
-    urls: Type.Array(Type.String(), { 
-        description: "Public URLs to analyze (web pages, documents, images, YouTube videos, etc).",
+    urls: Type.Array(Type.String(), {
+        description: "Public URLs to analyze (web pages, documents, images, YouTube videos (available if using Gemini), etc).",
         minItems: 1,
         maxItems: 20
     }),

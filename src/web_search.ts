@@ -6,8 +6,8 @@ import { resolveWebSearchModel, webSearchModelError, errorResult } from "./utils
 
 export const WebSearchSchema = Type.Object({
     query: Type.String({ description: "The search query or question to answer" }),
-    urls: Type.Optional(Type.Array(Type.String(), { 
-        description: "Additional URLs to analyze along with search (up to 20)",
+    urls: Type.Optional(Type.Array(Type.String(), {
+        description: "Additional URLs to analyze along with search",
         maxItems: 20
     })),
 });

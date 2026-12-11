@@ -67,7 +67,7 @@ export default function (pi: ExtensionAPI) {
     pi.registerTool({
         name: WEB_SEARCH_TOOL,
         label: "Web Search",
-        description: "Search the web using the current supported provider (Google Gemini, xAI Grok, OpenAI, Anthropic, DeepSeek, Ollama, Xiaomi MiMo, or OpenCode Zen/Go). Optionally include URLs to analyze alongside search results.",
+        description: "Search the web using the active provider's native method.",
         parameters: WebSearchSchema,
         execute: (id, params, signal = new AbortController().signal, onUpdate, ctx): Promise<AgentToolResult<any>> =>
             webSearch(id, params, signal, onUpdate, ctx),
@@ -97,7 +97,7 @@ export default function (pi: ExtensionAPI) {
     pi.registerTool({
         name: URL_CONTEXT_TOOL,
         label: "URL Context",
-        description: "Analyze the content of up to 20 public URLs using provider-native URL retrieval (Gemini URL Context, Ollama web fetch, or DeepSeek fetch). Supports web pages and documents; images and YouTube videos need Gemini.",
+        description: "Analyze the content of up to 20 public URLs using provider-native URL retrieval.",
         parameters: UrlContextSchema,
         execute: urlContext
     });
