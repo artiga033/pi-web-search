@@ -1,6 +1,6 @@
 # pi-web-search
 
-Provider-native web search for [pi](https://pi.dev) with Gemini + URL Context, xAI Grok, OpenAI Responses variants, Anthropic, DeepSeek, Ollama Cloud, and OpenCode Zen/Go.
+Provider-native web search for [pi](https://pi.dev) with Gemini + URL Context, xAI Grok, OpenAI Responses variants, Anthropic, DeepSeek, Xiaomi MiMo, Ollama Cloud, and OpenCode Zen/Go.
 
 ## Tools
 
@@ -19,6 +19,7 @@ Search the web using your currently selected model. Automatically picks the righ
 | Anthropic | Messages API web search |
 | DeepSeek | Search & Fetch API (`/v1/tools/search`, `/v1/tools/fetch`) |
 | Ollama Cloud | Ollama web search API (`/api/web_search`, standalone REST) |
+| Xiaomi MiMo | Chat Completions `web_search` tool (`xiaomi`, `xiaomi-token-plan-*`) |
 | OpenCode Zen / Go | Responses API web search (models that use the `openai-responses` API) |
 
 GitHub Copilot OpenAI Responses models are supported, including Business and Enterprise seats whose API endpoint is resolved from their authenticated Copilot credentials. This includes models such as `gpt-5.6-sol`.
@@ -28,6 +29,8 @@ OpenCode Zen and OpenCode Go Responses models (for example `opencode-go/gpt-5.6-
 Grok models on OpenAI-compatible Responses gateways use Grok's request shape: no `web_search_call.results` include (Grok rejects it with 400), a message-array input, and inline citations. By default this applies to the native `xai` provider and to any model id starting with `grok-`, `grok.`, or equal to `grok`. Set `"compat": { "webSearchDialect": "grok" }` or `"openai"` in `models.json` to override detection, on the model or on a provider that serves only Grok; model-level `compat` wins over provider-level. Only the request shape changes: auth, error labels, and `providerKind` still follow the provider, and gateway Grok uses the configured search thinking level or the model's lowest supported level by default. Only the native `xai` provider omits `reasoning.effort`.
 
 Ollama Cloud models (provider `ollama-cloud` or any model hosted on `ollama.com`) call Ollama's standalone web search API rather than a model tool. Auth is `OLLAMA_API_KEY` or `/login ollama-cloud`. Any `urls` are fetched through `web_fetch`. A local Ollama daemon is out of scope — the official `@ollama/pi-web-search` package covers its `/api/experimental/*` endpoints.
+
+Xiaomi MiMo models (`xiaomi`, `xiaomi-token-plan-*`) use MiMo's Chat Completions `web_search` tool; enable the [Web Search plugin](https://platform.xiaomimimo.com/#/console/plugin) in the MiMo console first.
 
 Supports passing up to 20 additional URLs to analyze alongside the query. Successful `web_search` results are collapsed by default in pi; expand the tool call to inspect the full answer and source details.
 

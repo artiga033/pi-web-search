@@ -16,7 +16,7 @@ function isWebSearchThinkingLevel(value: unknown): value is ModelThinkingLevel {
     return typeof value === "string" && Object.hasOwn(THINKING_LEVELS, value);
 }
 
-const SUPPORTED_PROVIDERS = ["deepseek", "google-generative-ai", "antigravity", "xai", "openai-responses", "azure-openai-responses", "openai-codex-responses", "anthropic-messages", "ollama"];
+const SUPPORTED_PROVIDERS = ["deepseek", "google-generative-ai", "antigravity", "xai", "openai-responses", "azure-openai-responses", "openai-codex-responses", "anthropic-messages", "ollama", "xiaomi"];
 
 type WebSearchModelConfig =
     | { status: "missing"; path: string; }
@@ -186,7 +186,7 @@ function unsupportedModelError(_ctx: ExtensionContext, model: Model<Api>, opts: 
     }
 
     return {
-        content: [{ type: "text", text: `Failed: ${reason}. Select a search-capable model (Gemini, xAI Grok, OpenAI/Azure/Codex Responses, Anthropic, DeepSeek, Ollama Cloud) or set a dedicated search model in ${getWebSearchConfigPath()}.` }],
+        content: [{ type: "text", text: `Failed: ${reason}. Select a search-capable model (Gemini, xAI Grok, OpenAI/Azure/Codex Responses, Anthropic, DeepSeek, Ollama Cloud, Xiaomi MiMo) or set a dedicated search model in ${getWebSearchConfigPath()}.` }],
         details: {
             error: "unsupported_model",
             currentModel: describeModel(model),

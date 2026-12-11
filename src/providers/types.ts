@@ -1,6 +1,6 @@
 import type { Usage } from "@earendil-works/pi-ai";
 
-export type ProviderKind = "google" | "openai" | "xai" | "anthropic" | "deepseek" | "ollama" | "virtual" | "unsupported";
+export type ProviderKind = "google" | "openai" | "xai" | "anthropic" | "deepseek" | "ollama" | "xiaomi" | "virtual" | "unsupported";
 
 export interface Source {
     title: string;
