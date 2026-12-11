@@ -5,6 +5,7 @@ import { callGoogleStream, extractPromptFromGeminiBody } from "./providers/googl
 import { callOpenAIStream } from "./providers/openai.ts";
 import { callAnthropicStream } from "./providers/anthropic.ts";
 import { callDeepSeekSearch } from "./providers/deepseek.ts";
+import { callXiaomiStream } from "./providers/xiaomi.ts";
 import { callOllamaSearch } from "./providers/ollama.ts";
 import { callVirtualSearch } from "./providers/virtual.ts";
 import type { StreamResult } from "./providers/types.ts";
@@ -51,6 +52,9 @@ export async function callApiStream(
     }
     if (kind === "anthropic") {
         return callAnthropicStream(ctx, model, prompt, onUpdate, signal);
+    }
+    if (kind === "xiaomi") {
+        return callXiaomiStream(ctx, model, prompt, onUpdate, signal, thinkingLevel);
     }
 
     throw new Error(`Unsupported provider for web search: ${model.provider} (${model.api})`);
